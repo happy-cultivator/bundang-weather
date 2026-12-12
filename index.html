@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>분당 날씨</title>
+  <meta name="description" content="성남 분당의 현재 날씨, 시간별·주간 예보와 비·미세먼지 알림. API 키 없이 동작하는 PWA.">
+  <meta name="theme-color" content="#2f6fb5">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="분당 날씨">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-sky="clear-day">
+  <main>
+    <header class="top">
+      <div>
+        <h1>분당</h1>
+        <p id="stamp" class="stamp">불러오는 중…</p>
+      </div>
+      <div class="actions">
+        <button id="refresh" type="button">새로고침</button>
+        <button id="open-settings" type="button">알림 설정</button>
+      </div>
+    </header>
+
+    <section class="hero" aria-live="polite">
+      <p id="icon" class="icon" aria-hidden="true"></p>
+      <p class="temp"><span id="temp">--</span><span class="deg">°</span></p>
+      <p id="cond" class="cond"></p>
+      <p id="feels" class="feels"></p>
+      <p id="summary" class="summary"></p>
+    </section>
+
+    <section>
+      <h2>시간별</h2>
+      <ol id="hourly" class="hourly"></ol>
+    </section>
+
+    <section>
+      <h2>주간</h2>
+      <ul id="daily" class="daily"></ul>
+    </section>
+
+    <section>
+      <h2>지금 상태</h2>
+      <dl id="details" class="details"></dl>
+    </section>
+
+    <footer>
+      날씨·대기질 데이터: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>
+    </footer>
+  </main>
+
+  <dialog id="settings">
+    <form method="dialog" id="settings-form">
+      <h2>알림 설정</h2>
+      <label class="row">
+        <input type="checkbox" id="notify">
+        <span>비·한파·폭염·초미세먼지 알림 받기</span>
+      </label>
+      <label class="row stack">
+        <span>강수 확률이 이 이상이면 알림</span>
+        <select id="threshold">
+          <option value="30">30% 이상</option>
+          <option value="50">50% 이상</option>
+          <option value="70">70% 이상</option>
+        </select>
+      </label>
+      <p id="notify-note" class="note"></p>
+      <div class="buttons">
+        <button type="button" id="test-notify">알림 테스트</button>
+        <button type="button" id="install" hidden>앱 설치</button>
+        <button value="close">닫기</button>
+      </div>
+      <p class="note">iPhone은 Safari의 공유 버튼에서 ‘홈 화면에 추가’를 누르면 앱으로 설치돼요.</p>
+    </form>
+  </dialog>
+
+  <script src="core.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
